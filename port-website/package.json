@@ -1,0 +1,9 @@
+{
+  "name": "port-website",
+  "private": true,
+  "scripts": {
+    "dev": "npm install --prefix site && npm run dev --prefix site",
+    "build": "npm install --prefix site && npm run build --prefix site",
+    "preview": "npm run preview --prefix site"
+  }
+}

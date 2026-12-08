@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Port: what's running on that port?</title>
+    <meta name="description" content="Port is a free menu bar app that lists every listening port on your Mac, along with the project, database, container or app that opened it." />
+    <meta name="theme-color" content="#023E8A" />
+    <meta property="og:title" content="Port: what's running on that port?" />
+    <meta property="og:description" content="A free menu bar app that lists every listening port on your Mac, and what opened it." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap" />
+    <script>
+      // Apply a saved theme before the first paint, so a dark choice never flashes light.
+      try {
+        var t = localStorage.getItem('port-theme')
+        if (t === 'light' || t === 'dark' || t === 'system') document.documentElement.dataset.theme = t
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"><!--app--></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

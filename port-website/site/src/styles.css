@@ -1,0 +1,939 @@
+/* Every value here comes from the design canvas. The blues are Port's own (UI/PortMark.swift):
+   deep #023E8A, sea #0077B6, lagoon #0096C7, surf #00B4D8, foam #48CAE4, spray #90E0EF. */
+
+body {
+  margin: 0;
+}
+
+/* ---------- Theme: light by default, dark by choice or by the system ---------- */
+
+.pt {
+  --paper: #F5F8FA;
+  --ink: #0B1F33;
+  --muted: #4A5D70;
+  --hair: #DCE5EC;
+  --card: #FFFFFF;
+  --cap: rgba(0, 119, 182, 0.12);
+  --cap-ink: #00629A;
+  --row-title: #1D1D1F;
+  --row-sub: #5F6672;
+  --pop-bg: #FBFBFC;
+  --pop-text: #1D1D1F;
+  --pop-sec: #5F6672;
+  --pop-ink: #00629A;
+  --pop-cap: rgba(0, 119, 182, 0.13);
+  --pop-hover: rgba(0, 119, 182, 0.13);
+  --pop-rule: rgba(0, 119, 182, 0.18);
+  --pop-div: rgba(0, 0, 0, 0.1);
+  --pop-shadow: 0 0 0 0.5px rgba(4, 25, 47, 0.18), 0 18px 48px rgba(4, 25, 47, 0.18), 0 2px 6px rgba(4, 25, 47, 0.08);
+  color-scheme: light;
+
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+:root[data-theme='dark'] .pt {
+  --paper: #0C1520;
+  --ink: #E9F0F6;
+  --muted: #9DB0C2;
+  --hair: #223142;
+  --card: #121D2A;
+  --cap: rgba(0, 150, 199, 0.18);
+  --cap-ink: #48CAE4;
+  --row-title: #F2F2F7;
+  --row-sub: #A3A9B2;
+  --pop-bg: #24282F;
+  --pop-text: #F2F2F7;
+  --pop-sec: #A3A9B2;
+  --pop-ink: #48CAE4;
+  --pop-cap: rgba(0, 150, 199, 0.18);
+  --pop-hover: rgba(0, 119, 182, 0.22);
+  --pop-rule: rgba(72, 202, 228, 0.22);
+  --pop-div: rgba(255, 255, 255, 0.1);
+  --pop-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.14), 0 28px 70px rgba(0, 0, 0, 0.45), 0 2px 8px rgba(0, 0, 0, 0.3);
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .pt {
+    --paper: #0C1520;
+    --ink: #E9F0F6;
+    --muted: #9DB0C2;
+    --hair: #223142;
+    --card: #121D2A;
+    --cap: rgba(0, 150, 199, 0.18);
+    --cap-ink: #48CAE4;
+    --row-title: #F2F2F7;
+    --row-sub: #A3A9B2;
+    --pop-bg: #24282F;
+    --pop-text: #F2F2F7;
+    --pop-sec: #A3A9B2;
+    --pop-ink: #48CAE4;
+    --pop-cap: rgba(0, 150, 199, 0.18);
+    --pop-hover: rgba(0, 119, 182, 0.22);
+    --pop-rule: rgba(72, 202, 228, 0.22);
+    --pop-div: rgba(255, 255, 255, 0.1);
+    --pop-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.14), 0 28px 70px rgba(0, 0, 0, 0.45), 0 2px 8px rgba(0, 0, 0, 0.3);
+    color-scheme: dark;
+  }
+}
+
+.pt,
+.pt section {
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* ---------- Shared ---------- */
+
+a {
+  color: #FFFFFF;
+}
+
+a:hover {
+  color: #FFFFFF;
+  opacity: 0.85;
+}
+
+.container {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding-left: clamp(20px, 4vw, 40px);
+  padding-right: clamp(20px, 4vw, 40px);
+}
+
+.h2 {
+  margin: 0;
+  font-size: clamp(30px, 3.4vw, 46px);
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+.lead {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+.cta {
+  background: #FFFFFF;
+  color: #023E8A;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 16.5px;
+  padding: 14px 24px;
+  border-radius: 12px;
+}
+
+.cta:hover {
+  background: #E3F1F8;
+  color: #023E8A;
+  opacity: 1;
+}
+
+.mb {
+  color: rgba(255, 255, 255, 0.92);
+  text-decoration: none;
+  padding: 5px 10px;
+  border-radius: 6px;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.mb:hover {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  opacity: 1;
+}
+
+.mb:active {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.mb:focus-visible,
+.cta:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+/* Row tiles, coloured by the kind of thing listening (Views/PortRow.swift) */
+.tile-project { background: linear-gradient(135deg, #0077B6, #00B4D8); }
+.tile-agent { background: linear-gradient(135deg, #00B4D8, #90E0EF); }
+.tile-service { background: linear-gradient(135deg, #023E8A, #0096C7); }
+.tile-app,
+.tile-other { background: linear-gradient(135deg, #0096C7, #48CAE4); }
+.tile-system { background: linear-gradient(135deg, #8C8C8C, #B3B3B3); }
+
+/* ---------- Menu bar ---------- */
+
+.mbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  color: #FFFFFF;
+  transition: box-shadow 0.3s ease;
+}
+
+.mbar::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: linear-gradient(135deg, #023E8A 0%, #0077B6 50%, #0096C7 100%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.mbar.stuck::before {
+  opacity: 0.97;
+}
+
+.mbar.stuck {
+  box-shadow: 0 8px 24px rgba(2, 40, 90, 0.14);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+
+.mbar-nav {
+  position: relative;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 4vw, 40px);
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Bricolage Grotesque', sans-serif;
+  font-size: 13.5px;
+}
+
+.mbar-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #FFFFFF;
+  text-decoration: none;
+  font-weight: 700;
+  padding: 10px 0;
+}
+
+.theme-switch {
+  margin-left: auto;
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.tbtn {
+  width: 30px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.86);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.tbtn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+}
+
+.tbtn.on {
+  background: rgba(255, 255, 255, 0.3);
+  color: #fff;
+}
+
+.tbtn:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 1px;
+}
+
+.pitem {
+  margin-left: 12px;
+  margin-right: 14px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  border-radius: 5px;
+  padding: 3px 7px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  transition: background-color 0.2s ease;
+}
+
+.pitem.on {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+/* In the nav, as tall and round as the theme switch beside it (26px buttons in 2px of padding). */
+.mbar .pitem {
+  height: 30px;
+  padding-top: 0;
+  padding-bottom: 0;
+  border-radius: 8px;
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+  position: relative;
+  margin-top: -41px;
+  padding-top: 41px;
+  background: linear-gradient(135deg, #023E8A 0%, #0077B6 50%, #0096C7 100%);
+  color: #FFFFFF;
+}
+
+.hero-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 4vw, 40px);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 48px 64px;
+  align-items: flex-start;
+}
+
+.hero-copy {
+  flex: 1 1 460px;
+  min-width: 0;
+  padding-top: clamp(40px, 6vw, 84px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 26px;
+}
+
+.app-icon {
+  display: block;
+  filter: drop-shadow(0 4px 10px rgba(0, 20, 60, 0.3));
+}
+
+.hero-title {
+  margin: 0;
+  font-size: clamp(46px, 5.4vw, 76px);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-weight: 700;
+  max-width: 10.5em;
+  text-wrap: balance;
+}
+
+.hero-lead {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.5;
+  color: #FFFFFF;
+  max-width: 28em;
+  text-wrap: pretty;
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px 28px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+
+.hero-note {
+  margin: 0;
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.hero-shot {
+  flex: 0 1 380px;
+  min-width: 0;
+  margin-left: auto;
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 10px;
+}
+
+/* The popover tucks back into the menu bar item as the page scrolls. */
+.pop {
+  width: 100%;
+  max-width: 380px;
+  transform-origin: calc(100% - 34px) -8px;
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.3s ease;
+}
+
+.pop.closed {
+  transform: translateY(-28px) scale(0.1);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hero-waves {
+  position: relative;
+  height: 150px;
+  margin-top: clamp(24px, 4vw, 56px);
+  overflow: hidden;
+}
+
+.hero-waves > svg {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- Popover ---------- */
+
+.popover {
+  position: relative;
+  width: 100%;
+  max-width: 380px;
+  background: var(--pop-bg);
+  border-radius: 12px;
+  box-shadow: var(--pop-shadow);
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'IBM Plex Sans', sans-serif;
+  color: var(--pop-text);
+  text-align: left;
+}
+
+.popover-arrow {
+  position: absolute;
+  top: -6px;
+  right: 27px;
+  width: 14px;
+  height: 14px;
+  background: #0464A6;
+  transform: rotate(45deg);
+  border-radius: 2px;
+}
+
+.popover-head {
+  position: relative;
+  height: 68px;
+  border-radius: 12px 12px 0 0;
+  overflow: hidden;
+}
+
+.popover-head > svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.popover-title {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 14px 16px 20px;
+  color: #fff;
+}
+
+.popover-mark {
+  display: flex;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.18));
+}
+
+.popover-name {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  flex: 1;
+  min-width: 0;
+}
+
+.popover-app {
+  font-family: ui-rounded, 'SF Pro Rounded', -apple-system, sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.popover-summary {
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.popover-refresh {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.popover-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 8px 8px 10px;
+}
+
+.pl-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.pl-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px 4px;
+}
+
+.pl-title {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  color: var(--pop-ink);
+}
+
+.pl-count {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--pop-sec);
+  font-variant-numeric: tabular-nums;
+}
+
+.pl-rule {
+  flex: 1;
+  height: 1px;
+  background: var(--pop-rule);
+}
+
+.prow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px;
+  border-radius: 8px;
+}
+
+.prow.is-hovered {
+  background: var(--pop-hover);
+}
+
+.prow-port {
+  width: 60px;
+  flex: none;
+  text-align: center;
+  padding: 3px 0;
+  border-radius: 999px;
+  background: var(--pop-cap);
+  color: var(--pop-ink);
+  font-family: ui-rounded, 'SF Pro Rounded', -apple-system, sans-serif;
+  font-size: 12.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.tile {
+  width: 21px;
+  height: 21px;
+  margin: 1.5px;
+  flex: none;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+
+.prow-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  flex: 1;
+  min-width: 0;
+}
+
+.prow-title {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.prow-detail {
+  font-size: 11px;
+  color: var(--pop-sec);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.popover-foot {
+  border-top: 1px solid var(--pop-div);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  font-size: 12px;
+}
+
+.popover-login {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.popover-check {
+  width: 15px;
+  height: 15px;
+  border-radius: 4px;
+  background: #0077B6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+
+/* ---------- Groups ---------- */
+
+.groups {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.groups-inner {
+  padding-top: clamp(32px, 4vw, 56px);
+  padding-bottom: clamp(72px, 8vw, 104px);
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.section-head {
+  max-width: 720px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--hair);
+  border-radius: 16px;
+  padding: 22px 14px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.card-head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 0 10px;
+}
+
+.card-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.card-desc {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.5;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+.card-rows {
+  margin-top: auto;
+  border-top: 1px solid var(--hair);
+  padding-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.brow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px;
+  border-radius: 10px;
+}
+
+.brow-port {
+  width: 66px;
+  flex: none;
+  text-align: center;
+  padding: 4px 0;
+  border-radius: 999px;
+  background: var(--cap);
+  color: var(--cap-ink);
+  font-family: ui-rounded, 'SF Pro Rounded', -apple-system, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.brow-tile {
+  width: 28px;
+  height: 28px;
+  flex: none;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+
+.brow-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.brow-title,
+.brow-detail {
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'IBM Plex Sans', sans-serif;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.brow-title {
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--row-title);
+}
+
+.brow-detail {
+  font-size: 13.5px;
+  color: var(--row-sub);
+}
+
+/* ---------- Install and footer ---------- */
+
+.install {
+  position: relative;
+  background: linear-gradient(170deg, #0096C7 0%, #0077B6 24%, #023E8A 100%);
+  color: #FFFFFF;
+  overflow: hidden;
+}
+
+.rise-waves {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 200px;
+}
+
+.install-inner {
+  position: relative;
+  padding-top: clamp(150px, 14vw, 200px);
+  padding-bottom: clamp(64px, 7vw, 96px);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr));
+  gap: 40px 72px;
+  align-items: center;
+}
+
+.install-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.install-lead {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.55;
+  color: #FFFFFF;
+  text-wrap: pretty;
+}
+
+.install-cta {
+  margin-top: 10px;
+}
+
+.terminal {
+  background: rgba(2, 30, 70, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.terminal-bar {
+  padding: 13px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-size: 12.5px;
+  color: #CFE3F0;
+}
+
+.terminal-body {
+  padding: 20px;
+  overflow-x: auto;
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-size: 14px;
+  line-height: 1.8;
+  color: #F2F8FC;
+  white-space: pre;
+}
+
+.terminal-line {
+  display: flex;
+  gap: 10px;
+}
+
+.terminal-line .prompt {
+  color: #90E0EF;
+}
+
+.terminal-line .comment {
+  color: #B4D3E6;
+}
+
+.footer {
+  position: relative;
+}
+
+.footer-inner {
+  padding-top: 26px;
+  padding-bottom: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 32px;
+  flex-wrap: wrap;
+  font-size: 15px;
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+}
+
+.footer-version {
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-weight: 400;
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.footer-links {
+  display: flex;
+  align-items: center;
+  gap: 4px 8px;
+  flex-wrap: wrap;
+  margin-right: -10px;
+}
+
+/* ---------- Motion: the swells roll right, one wavelength per loop ---------- */
+
+.s1 { animation: q1 40s linear infinite; }
+.s2 { animation: q2 18s linear infinite; }
+.s3 { animation: q3 8.8s linear infinite; }
+@keyframes q1 { to { transform: translateX(560px); } }
+@keyframes q2 { to { transform: translateX(400px); } }
+@keyframes q3 { to { transform: translateX(300px); } }
+
+.w1 { animation: r1 35s linear infinite; }
+.w2 { animation: r2 14s linear infinite; }
+.w3 { animation: r3 5.65s linear infinite; }
+@keyframes r1 { to { transform: translateX(210px); } }
+@keyframes r2 { to { transform: translateX(140px); } }
+@keyframes r3 { to { transform: translateX(96px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .w1, .w2, .w3, .s1, .s2, .s3 { animation: none; }
+  .pop { transition: opacity 0.2s ease; }
+  .pop.closed { transform: none; }
+}
+
+/* ---------- Stacked hero (phones, narrow tablets) ----------
+ * Below 983px the pitch and the popover can't sit side by side (460 + 64 + 380 plus padding), so
+ * the popover drops under the copy, far from the menu bar's Port item. There it hangs from a slice
+ * of menu bar of its own, and stays open while the page scrolls. The flex-wrap rules pin the stack
+ * to this breakpoint, so a desktop scrollbar can't make it wrap a few pixels early. */
+
+.shot-bar {
+  display: none;
+}
+
+@media (min-width: 983px) {
+  .hero-inner {
+    flex-wrap: nowrap;
+  }
+}
+
+@media (max-width: 982px) {
+  .hero-copy {
+    flex-basis: 100%;
+  }
+
+  .mbar .pitem {
+    display: none;
+  }
+
+  .shot-bar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-left: 14px;
+    min-height: 32px;
+    margin-bottom: 12px;
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.12);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+    font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Bricolage Grotesque', sans-serif;
+    font-size: 13.5px;
+    color: #FFFFFF;
+  }
+
+  /* The app's name, bold beside the Apple logo, as macOS sets the frontmost app. */
+  .shot-app {
+    font-weight: 700;
+  }
+
+  /* Centred over the popover's arrow, 34px in from the right. */
+  .shot-bar .pitem {
+    margin: 0 14px 0 auto;
+  }
+
+  .pop,
+  .pop.closed {
+    transform: none;
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
