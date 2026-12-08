@@ -12,8 +12,8 @@ npm run preview  # serve dist/
 
 From `port-website/`, `npm run dev` installs the dependencies in `site/` and starts the same server.
 
-Vercel builds it from the repository root with `vercel.json`: install and build run in `site/`, and
-`site/dist` is published.
+Vercel builds it with `port-website/vercel.json`, so the Vercel project's root directory must be set
+to `port-website/`. Install and build run in `site/`, and `site/dist` is published.
 
 ## Layout
 
