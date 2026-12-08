@@ -27,11 +27,26 @@ Needs macOS 14 or later, on Apple silicon or Intel.
 brew install --cask hiccup-za/tap/port
 ```
 
+Update with `brew upgrade --cask port`.
+
 ### Download
 
 Get the zip from the [latest release](https://github.com/Hiccup-za/port-releases/releases/latest),
-unzip it and move `Port.app` to Applications. It's notarized by Apple, so it opens without a
-warning.
+unzip it and move `Port.app` to Applications. It's signed and notarized, so macOS opens it
+after one confirmation. Port doesn't update itself: download each new release the same way.
+
+## Using Port
+
+Port has no window or Dock icon: click the anchor in the menu bar. The number beside it counts
+running dev servers.
+
+- **Click a dev server** to open it in your browser.
+- **Hover a row** for the full command, folder and process ID.
+- **Click the stop button** on a row to quit its process. Option-click to force quit.
+- **Right-click a row** to copy the URL or command, show the project in Finder, or quit.
+- **Right-click the anchor** to refresh, hide the count, turn on Open at Login, or quit Port.
+
+A globe beside a name means the port is open to your network, not only this Mac.
 
 ## Privacy
 
