@@ -2,21 +2,6 @@
 
 Every port open on your Mac, and what it's from, in the menu bar.
 
-```
-PROJECTS
- 5173  Sunburn       Vite · ⎇ main
- 3000  storefront    Next.js · ⎇ main
-AGENTS
-57566  port          Claude Code · ⎇ main
-SERVICES
- 5432  PostgreSQL    Homebrew · postgresql@17
- 6379  storefront    Docker · redis · redis:7-alpine
-APPS
- 7265  Raycast       Raycast Backend
-MACOS
- 5000  AirPlay Receiver   ControlCenter
-```
-
 ## Install
 
 Needs macOS 14 or later, on Apple silicon or Intel.
